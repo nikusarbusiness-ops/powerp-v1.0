@@ -1,0 +1,32 @@
+# Adventskalender - Belohnungen pro Tuerchen (1-24).
+# Format je Eintrag:  money:<Betrag>  blitz:<Anzahl>  item:<MATERIAL>:<Anzahl>  key:<KeyID>:<Anzahl>  cmd:<Befehl mit %player%>|<Anzeigetext>
+# Aenderungen werden mit /events (Event bearbeiten) bzw. /power reload uebernommen.
+
+# true = verpasste Tuerchen koennen spaeter noch geoeffnet werden (solange das Event laeuft)
+catch-up: true
+# Wie viele Tage dauert ein Kalender-Durchgang? (24 Tuerchen = 24 Tage)
+doors:
+  1: ["money:500"]
+  2: ["blitz:10"]
+  3: ["item:COOKED_BEEF:16"]
+  4: ["money:1000"]
+  5: ["key:normal:1"]
+  6: ["item:GOLDEN_APPLE:2"]
+  7: ["blitz:25", "money:1500"]
+  8: ["item:EXPERIENCE_BOTTLE:16"]
+  9: ["money:2000"]
+  10: ["key:normal:2"]
+  11: ["item:DIAMOND:3"]
+  12: ["blitz:40", "money:2500"]
+  13: ["item:COOKIE:32"]
+  14: ["money:3000"]
+  15: ["key:normal:3"]
+  16: ["item:IRON_BLOCK:2"]
+  17: ["blitz:60"]
+  18: ["money:4000", "item:EMERALD:8"]
+  19: ["item:ENDER_PEARL:8"]
+  20: ["key:normal:4"]
+  21: ["money:5000"]
+  22: ["item:NETHERITE_SCRAP:2", "blitz:80"]
+  23: ["key:normal:5", "money:7500"]
+  24: ["money:15000", "blitz:150", "key:normal:8", "item:DIAMOND_BLOCK:2", "item:NETHERITE_INGOT:1"]

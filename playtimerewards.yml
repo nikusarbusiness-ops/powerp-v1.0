@@ -1,0 +1,40 @@
+# ============================================================================
+#  Playtime Rewards - Belohnungen fuer Spielzeit (in Stunden)
+#  Frei anpassbar: hier in der Datei ODER im Spiel mit /playtimerewards admin ...
+#  Belohnungen: money:<Betrag>  blitz:<Anzahl>  item:<MATERIAL>:<Anzahl>  key:<KeyID>:<Anzahl>  cmd:<Befehl>|<Anzeige>
+# ============================================================================
+
+# true = automatisch beim Erreichen vergeben, false = Spieler holt sie im Menue (/playtimerewards) ab
+auto-claim: false
+# Wie oft wird die Spielzeit geprueft (Sekunden)
+check-interval: 60
+
+rewards:
+  '1':
+    name: "Erste Stunde"
+    icon: CLOCK
+    rewards: ["money:1000"]
+  '5':
+    name: "5 Stunden"
+    icon: IRON_INGOT
+    rewards: ["money:3000", "blitz:20"]
+  '10':
+    name: "10 Stunden"
+    icon: GOLD_INGOT
+    rewards: ["key:normal:1", "money:5000"]
+  '24':
+    name: "Ein ganzer Tag"
+    icon: DIAMOND
+    rewards: ["key:normal:2", "blitz:50", "item:DIAMOND:5"]
+  '50':
+    name: "50 Stunden"
+    icon: EMERALD
+    rewards: ["key:normal:3", "money:25000"]
+  '100':
+    name: "100 Stunden"
+    icon: NETHERITE_INGOT
+    rewards: ["key:normal:5", "blitz:150", "item:NETHERITE_SCRAP:3"]
+  '250':
+    name: "250 Stunden"
+    icon: BEACON
+    rewards: ["key:normal:10", "money:100000"]

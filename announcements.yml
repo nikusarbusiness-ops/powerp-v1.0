@@ -1,0 +1,34 @@
+# ============================================================================
+#  Automatische Ankuendigungen - alles auch im Spiel mit /announce einstellbar
+#  Texte: &-Farbcodes, &#ff8800, <rainbow>..</rainbow>, <gradient:#ff0000:#0000ff>..</gradient>
+#  Ein Eintrag ist entweder ein Text oder eine Liste de/en/es/it fuer mehrsprachige Meldungen.
+# ============================================================================
+
+enabled: true
+# Sekunden zwischen zwei Ankuendigungen
+interval: 300
+# true = zufaellige Reihenfolge
+random: false
+prefix: "&8[&6Power&8] &r"
+# Ton bei jeder Ankuendigung (leer = kein Ton)
+sound: ENTITY_EXPERIENCE_ORB_PICKUP
+# Zeigt zusaetzlich eine Actionbar-Zeile (Kurzfassung ohne Praefix)
+actionbar: false
+
+messages:
+  - de: "&eHast du Fragen? Frag das Team oder schau in &f/features&e vorbei!"
+    en: "&eHave questions? Ask the staff or check out &f/features&e!"
+    es: "&e¿Tienes preguntas? ¡Pregunta al equipo o mira &f/features&e!"
+    it: "&eHai domande? Chiedi allo staff o dai un'occhiata a &f/features&e!"
+  - de: "&7Sammle &e⚡ Blitze &7in der AFK-Area und tausche sie im &f/blitz shop &7ein!"
+    en: "&7Collect &e⚡ Lightning &7in the AFK area and trade it in the &f/blitz shop&7!"
+    es: "&7¡Reúne &e⚡ Rayos &7en el área AFK y cámbialos en la &f/blitz shop&7!"
+    it: "&7Raccogli &e⚡ Fulmini &7nell'area AFK e scambiali nel &f/blitz shop&7!"
+  - de: "&7Vergiss nicht deine tägliche Belohnung: &f/daily"
+    en: "&7Don't forget your daily reward: &f/daily"
+    es: "&7No olvides tu recompensa diaria: &f/daily"
+    it: "&7Non dimenticare la ricompensa giornaliera: &f/daily"
+  - de: "&7Spielzeit zahlt sich aus! Schau in &f/playtimerewards &7vorbei."
+    en: "&7Playtime pays off! Check out &f/playtimerewards&7."
+    es: "&7¡Jugar vale la pena! Mira &f/playtimerewards&7."
+    it: "&7Giocare conviene! Dai un'occhiata a &f/playtimerewards&7."

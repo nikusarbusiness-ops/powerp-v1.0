@@ -1,0 +1,51 @@
+# ============================================================================
+#  Sommer Splash - Wasser-Event: Punkte sammeln, Tagesaufgaben, Belohnungsstufen, Rangliste
+#  Belohnungen: money:<Betrag>  blitz:<Anzahl>  item:<MATERIAL>:<Anzahl>  key:<KeyID>:<Anzahl>  cmd:<Befehl>|<Anzeige>
+# ============================================================================
+
+# Delfin-Gnade fuer alle, die waehrend des Events im Wasser sind
+water-buff: true
+# Wie viele Splash-Punkte gibt es pro Aktion?
+points:
+  fish: 5               # Fisch gefangen
+  fish-treasure: 25     # Schatz geangelt (Buch, Sattel, Namensschild, Nautilusmuschel ...)
+  swim-per-30s: 2       # alle 30 Sekunden im Wasser
+  swim-hourly-cap: 120  # maximal pro Stunde durchs Schwimmen (gegen AFK-Pools)
+  break:
+    MELON: 1
+    SEA_PICKLE: 2
+    KELP: 1
+    SWEET_BERRY_BUSH: 1
+  kill:
+    DROWNED: 3
+    GUARDIAN: 5
+    ELDER_GUARDIAN: 50
+    SQUID: 1
+    GLOW_SQUID: 2
+    COD: 1
+    SALMON: 1
+    PUFFERFISH: 2
+    TROPICAL_FISH: 2
+
+# Belohnungsstufen (werden im /splash-Menue abgeholt)
+tiers:
+  - points: 50
+    rewards: ["money:1000"]
+  - points: 150
+    rewards: ["money:2500", "item:COOKED_SALMON:16"]
+  - points: 300
+    rewards: ["key:normal:1", "blitz:25"]
+  - points: 600
+    rewards: ["money:7500", "item:DIAMOND:5"]
+  - points: 1000
+    rewards: ["key:normal:3", "blitz:75"]
+  - points: 2000
+    rewards: ["money:25000", "item:NETHERITE_SCRAP:3", "key:normal:5"]
+
+# Tagesaufgaben: jeden Tag werden 3 davon fuer alle ausgelost. type = FISH | SWIM | MELON | WATER_MOB | SEA_PICKLE
+quests:
+  - {id: fish, name: "Angelmeister", type: FISH, target: 10, bonus: 40}
+  - {id: swim, name: "Wasserratte", type: SWIM, target: 10, bonus: 40}
+  - {id: melon, name: "Melonenernte", type: MELON, target: 40, bonus: 30}
+  - {id: mobs, name: "Meeresjäger", type: WATER_MOB, target: 15, bonus: 50}
+  - {id: pickle, name: "Gurkenpflücker", type: SEA_PICKLE, target: 20, bonus: 30}

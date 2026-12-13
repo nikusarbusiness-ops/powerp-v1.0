@@ -1,0 +1,89 @@
+# ============================================================================
+#  Treasure Hunt (ins Power-Plugin integriert) - Start/Stop/Zeitplan ueber /events
+#  Belohnungen: money:<Betrag>  blitz:<Anzahl>  item:<MATERIAL>:<Anzahl>  key:<KeyID>:<Anzahl>  cmd:<Befehl>|<Anzeige>
+#  (Alte Eintraege, die einfach ein Konsolenbefehl sind, funktionieren weiterhin.)
+# ============================================================================
+
+# Selbst platzierte Erze zaehlen nicht (verhindert Farmen)
+prevent-placed-ore-farming: true
+# Spieler im Kreativmodus bekommen nichts
+ignore-creative: true
+# Fund-Meldung an alle bei legendaerem Fund
+broadcast-legendary: true
+
+bossbar:
+  normal: "&6✦ TREASURE HUNT ✦ &7Baue Erze ab und finde legendäre Schätze!"
+  hour: "&6✦ TREASURE HOUR x%multiplier% ✦"
+
+ores:
+  - COAL_ORE
+  - DEEPSLATE_COAL_ORE
+  - IRON_ORE
+  - DEEPSLATE_IRON_ORE
+  - GOLD_ORE
+  - DEEPSLATE_GOLD_ORE
+  - DIAMOND_ORE
+  - DEEPSLATE_DIAMOND_ORE
+  - EMERALD_ORE
+  - DEEPSLATE_EMERALD_ORE
+  - REDSTONE_ORE
+  - DEEPSLATE_REDSTONE_ORE
+  - LAPIS_ORE
+  - DEEPSLATE_LAPIS_ORE
+  - COPPER_ORE
+  - DEEPSLATE_COPPER_ORE
+  - NETHER_GOLD_ORE
+  - NETHER_QUARTZ_ORE
+  - ANCIENT_DEBRIS
+
+# Chance pro abgebautem Erz = 1 zu <Zahl>. 0 = Belohnung aus, 1 = garantiert.
+chances:
+  money: 1000
+  powertool: 40000
+  spawner: 100000
+  ticket: 150000
+
+money:
+  min: 1000
+  max: 50000
+  # true = Geld direkt ueber das Power-Wirtschaftssystem, false = Befehl unten
+  use-eco: true
+  command: "powereco give %player_name% %amount%"
+
+powertools:
+  command: "powertools give %player_name% %tool%"
+  items: [HAMMER, PICKAXE, AXE, SHOVEL]
+
+spawners:
+  command: "spawner give %player_name% %type% 1"
+  types: [skeleton, zombie, spider, creeper]
+
+ticket:
+  material: NETHER_STAR
+  name: "&6&lPOWER TICKET"
+  lore:
+    - "&7Einlösen für 30 Tage Power-Rang"
+    - "&eRechtsklick zum Einlösen"
+  rank-group: power
+  rank-command: "lp user %player% parent addtemp %group% 30d"
+  daily-rewards:
+    '1': ["key:normal:3"]
+    '2': ["cmd:powertools give %player% HAMMER|PowerTool Hammer"]
+    '3': ["key:normal:5"]
+    '4': ["cmd:powertools give %player% PICKAXE|PowerTool Spitzhacke"]
+    '5': ["money:5000"]
+    '7': ["key:normal:10"]
+    '10': ["money:10000"]
+    '14': ["cmd:powertools give %player% HAMMER|PowerTool Hammer"]
+    '20': ["money:25000"]
+    '30': ["key:normal:25"]
+  daily-default: []
+
+hour:
+  max-duration-seconds: 86400
+
+animations:
+  money: {sound: ENTITY_EXPERIENCE_ORB_PICKUP, particles: HAPPY_VILLAGER}
+  powertool: {sound: ENTITY_PLAYER_LEVELUP, particles: ENCHANT}
+  spawner: {sound: UI_TOAST_CHALLENGE_COMPLETE, particles: TOTEM_OF_UNDYING}
+  ticket: {sound: UI_TOAST_CHALLENGE_COMPLETE, particles: FIREWORK}
