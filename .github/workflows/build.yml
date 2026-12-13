@@ -8,37 +8,57 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
 
-      - name: Check project files
+      - name: Prepare Java files
+        shell: bash
         run: |
-          echo "Checking Java files..."
-          find src/main/java -name "*.java" -print
-          echo "Checking plugin.yml..."
-          find . -name "plugin.yml" -print
+          set -e
+          mkdir -p src/main/java src/main/resources
 
-      - name: Build Power.jar
-        run: mvn -B clean package
+          for file in ./*.java; do
+            [ -f "$file" ] || continue
 
-      - name: Verify Power.jar
+            package=$(sed -nE 's/^[[:space:]]*package[[:space:]]+([^;]+);.*/\1/p' "$file" | head -n 1)
+
+            if [ -z "$package" ]; then
+              echo "Missing package in $file"
+              exit 1
+            fi
+
+            target="src/main/java/${package//./\/}"
+            mkdir -p "$target"
+            cp "$file" "$target/"
+          done
+
+      - name: Copy resources
+        run: |
+          cp ./*.yml src/main/resources/
+
+      - name: Build
+        run: mvn --batch-mode clean package
+
+      - name: Verify JAR
         run: |
           test -f target/Power.jar
-          jar tf target/Power.jar | grep -q '^plugin.yml$'
-          jar tf target/Power.jar | grep -q '^de/power/Power.class$'
-          echo "Power.jar successfully built!"
+          jar tf target/Power.jar | grep -Fxq plugin.yml
+          jar tf target/Power.jar | grep -Fxq de/power/Power.class
 
       - name: Upload Power.jar
         uses: actions/upload-artifact@v4
